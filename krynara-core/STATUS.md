@@ -23,5 +23,17 @@ Status: Built + QEMU boot-tested, waiting for userspace/rootfs step.
 - QEMU UEFI: GRUB menu loads (proven earlier); same vmlinuz loads via identical path.
 - Demo (`/console`, `/gateway`, `/core`, package.json): untouched, localhost:5173.
 
+## Buildroot (Step 3)
+Status: Complete — hybrid BIOS+UEFI ISO built + BIOS boot + selftest verified.
+
+- Source: Buildroot 2024.02.9, separate initrd (rootfs.cpio), NOT embedded initramfs, NOT ext4 rootfs.
+- Outputs: `D:\krynara-build\buildroot\output\images/bzImage` (15,647,744 B), `rootfs.cpio` (14,341,120 B).
+- ISO: `D:\krynara-build\images\krynara.iso` (42,909,696 B), built with grub-mkrescue.
+- Staging: `/boot/bzImage`, `/boot/rootfs.cpio`, `/boot/grub/grub.cfg` (no UUID, no root= ext4; cpio IS rootfs).
+- grub.cfg: `set timeout=3` + menuentry "Krynara-OS" with `linux /boot/bzImage console=tty0 console=ttyS0,115200 rdinit=/init` + `initrd /boot/rootfs.cpio`.
+- QEMU BIOS boot: verified — "Run /init as init process", Buildroot userspace starts, `krynara login:` prompt (log: `D:\krynara-build\logs\qemu-login.log`).
+- QEMU BIOS selftest: PASSED — `rootfs-test.cpio.gz` with /etc/init.d/S99kryvtest runs uname/os-release/ls/free/ps/ip, prints SELFTEST START/PASS, poweroff -f, QEMU exits (log: `D:\krynara-build\logs\qemu-bios-selftest.log`).
+- UEFI: NOT tested — WSL2 has no QEMU/OVMF (apt install failed: network unreachable), Windows QEMU OVMF not tested. Do not claim UEFI pass.
+
 ## Demo (`/console`, `/gateway`, `/core`, package.json)
 Untouched. Demo still runs on localhost:5173.
