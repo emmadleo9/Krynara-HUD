@@ -221,3 +221,12 @@ Built with open-source. See CREDITS.md for licenses.
 <i>Krynara-OS · personal OS that grows with you · status: ONLINE</i><br/>
 <img src="https://img.shields.io/badge/KRYNARA-PERSONAL%20OS-8AF8FF?style=for-the-badge" alt="KRYNARA Personal OS" />
 </div>
+
+## Code of Conduct
+
+Be respectful, inclusive, and constructive. Harassment of any kind is not tolerated. Report issues to the maintainers.
+
+## License
+
+MIT - see LICENSE.
+
