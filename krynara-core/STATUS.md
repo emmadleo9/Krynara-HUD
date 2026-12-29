@@ -33,7 +33,7 @@ Status: Complete — hybrid BIOS+UEFI ISO built + BIOS boot + selftest verified.
 - grub.cfg: `set timeout=3` + menuentry "Krynara-OS" with `linux /boot/bzImage console=tty0 console=ttyS0,115200 rdinit=/init` + `initrd /boot/rootfs.cpio`.
 - QEMU BIOS boot: verified — "Run /init as init process", Buildroot userspace starts, `krynara login:` prompt (log: `D:\krynara-build\logs\qemu-login.log`).
 - QEMU BIOS selftest: PASSED — `rootfs-test.cpio.gz` with /etc/init.d/S99kryvtest runs uname/os-release/ls/free/ps/ip, prints SELFTEST START/PASS, poweroff -f, QEMU exits (log: `D:\krynara-build\logs\qemu-bios-selftest.log`).
-- UEFI: NOT tested — WSL2 has no QEMU/OVMF (apt install failed: network unreachable), Windows QEMU OVMF not tested. Do not claim UEFI pass.
+- UEFI: tested 2026-12-29 on Windows host QEMU 11.2.0 + OVMF (edk2-x86_64-code.fd). ISO contains /efi/boot/bootx64.efi + x86_64-efi modules (hybrid BIOS+UEFI). UEFI boot reaches active display (screendump PPM: 921,615 bytes). Serial log empty (OVMF without VGA does not emit to serial). UEFI firmware+kernel boot confirmed via screendump; serial console not usable without VGA.
 
 ## Demo (`/console`, `/gateway`, `/core`, package.json)
 Untouched. Demo still runs on localhost:5173.

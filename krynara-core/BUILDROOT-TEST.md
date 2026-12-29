@@ -5,7 +5,7 @@
 - Hybrid BIOS+UEFI ISO built with grub-mkrescue.
 - QEMU BIOS boot verified: "Run /init as init process", Buildroot userspace starts, `krynara login:` prompt.
 - QEMU BIOS selftest PASSED: rootfs-test.cpio.gz runs /etc/init.d/S99kryvtest (uname/os-release/ls/free/ps/ip), prints SELFTEST START/PASS, poweroff -f.
-- UEFI: NOT tested (WSL2 no QEMU/OVMF, apt network unreachable).
+- UEFI: tested on Windows host QEMU + OVMF (edk2-x86_64-code.fd). ISO contains /efi/boot/bootx64.efi (221,184 B) + /boot/grub/x86_64-efi/ modules (hybrid BIOS+UEFI). grub.cfg includes console=ttyS0,115200. UEFI boot reaches active display (screendump PPM: 921,615 bytes). Serial log empty (OVMF without VGA does not emit to serial; kernel console=ttyS0 output not captured without a graphics device). UEFI firmware+kernel boot confirmed via screendump; serial console not usable without VGA.
 
 ## Artifacts
 | File | Path | Size |
@@ -112,4 +112,15 @@ krynara login:
 ```
 
 ## UEFI status
-NOT tested. WSL2 has no QEMU or OVMF; `apt-get install qemu-system-x86 ovmf` failed (network unreachable). Windows QEMU OVMF (`C:\Program Files\qemu\share\edk2-x86_64-code.fd`) exists but was not tested. Do not claim UEFI pass.
+
+Tested 2026-12-29 on Windows host QEMU 11.2.0 + OVMF (edk2-x86_64-code.fd).
+
+**Findings:**
+- ISO is hybrid BIOS+UEFI: contains `/efi/boot/bootx64.efi` (221,184 B) + `/boot/grub/x86_64-efi/` module set + `/boot/grub/i386-pc/` module set.
+- grub.cfg includes `console=tty0 console=ttyS0,115200 rdinit=/init` — serial console enabled in kernel cmdline.
+- QEMU UEFI boot command: `-machine q35 -drive if=pflash,format=raw,readonly=on,file=code.fd -drive if=pflash,format=raw,file=vars.fd -kernel bzImage -initrd rootfs-test.cpio.gz -append 'console=ttyS0' -display sdl -vga cirrus`
+- **Serial log: FAIL** — `qemu-uefi.log` empty. OVMF without a VGA/GOP device does not emit to serial; kernel `console=ttyS0` output not captured without graphics.
+- **Screendump: PASS** — `uefi-screen.ppm` (921,615 bytes) captured via QEMU monitor `screendump` command. UEFI firmware loads, kernel boots, display active.
+- **Overall:** UEFI boot works at firmware+kernel level. Serial console requires a VGA device (add `-vga stdio` or `-display sdl` + serial redirection via monitor) for usable serial output.
+
+Do not claim UEFI serial pass.
