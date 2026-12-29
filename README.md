@@ -1,3 +1,5 @@
+Looking for real kernel OS? https://github.com/emmadleo9/Krynara-OS
+
 <div align="center">
 
 <img src="./console/public/krynara-official.png" alt="Krynara-OS official logo" width="240" />
@@ -194,18 +196,6 @@ Krynara-OS/
 ```
 
 Console routes (`/` Dashboard, `/world` World View, `/weather` Weather Intel, `/feeds` News & Conflict, `/social` Social Hub, `/whatsapp` KRYNARA WhatsApp, `/scopes` Scopes & Radars, `/devices` My Devices, `/time` World Clock, `/ai-studio` AI Studio, `/settings` Settings, `/diagnostics` Diagnostics). Page modules live in `console/src/pages/`; the Jarvis/Nexus panel (orb, transcript, language select, call controls) renders on the right side of the HUD.
-
----
-
-## 🧩 Krynara-Core OS (kernel + Buildroot)
-
-Minimal x86_64 kernel + Buildroot userspace, bootable via BIOS and UEFI, with framebuffer console on UEFI display.
-
-- Kernel config: `krynara-core/kernel/krynara-minimal.config`
-- Buildroot ISO: `D:\krynara-build\images\krynara-uefi-test2.iso`
-- UEFI: PASS (serial `krynara login:` + screendump text visible)
-- BIOS: PASS (serial `krynara login:`)
-- Milestone docs: `docs/MILESTONE2.md`, `krynara-core/STATUS.md`
 
 ---
 
