@@ -196,7 +196,18 @@ Console routes (`/` Dashboard, `/world` World View, `/weather` Weather Intel, `/
 
 ---
 
-## 📜 License
+## 🧩 Krynara-Core OS (kernel + Buildroot)
+
+Minimal x86_64 kernel + Buildroot userspace, bootable via BIOS and UEFI, with framebuffer console on UEFI display.
+
+- Kernel config: `krynara-core/kernel/krynara-minimal.config`
+- Buildroot ISO: `D:\krynara-build\images\krynara-uefi-test2.iso`
+- UEFI: PASS (serial `krynara login:` + screendump text visible)
+- BIOS: PASS (serial `krynara login:`)
+- Milestone docs: `docs/MILESTONE2.md`, `krynara-core/STATUS.md`
+
+---
+
 
 MIT — see [LICENSE](LICENSE) for the root project. Subprojects carry their own licenses: `core/` (OpenJarvis) is Apache 2.0; `gateway/` (OpenWA) is MIT; `console/` (OpenBSP UI) is Unlicense. See LICENSES/ and each subproject's LICENSE file.
 
