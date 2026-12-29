@@ -33,7 +33,7 @@ Status: Complete — hybrid BIOS+UEFI ISO built + BIOS boot + selftest verified.
 - grub.cfg: `set timeout=3` + menuentry "Krynara-OS" with `linux /boot/bzImage console=tty0 console=ttyS0,115200 rdinit=/init` + `initrd /boot/rootfs.cpio`.
 - QEMU BIOS boot: verified — "Run /init as init process", Buildroot userspace starts, `krynara login:` prompt (log: `D:\krynara-build\logs\qemu-login.log`).
 - QEMU BIOS selftest: PASSED — `rootfs-test.cpio.gz` with /etc/init.d/S99kryvtest runs uname/os-release/ls/free/ps/ip, prints SELFTEST START/PASS, poweroff -f, QEMU exits (log: `D:\krynara-build\logs\qemu-bios-selftest.log`).
-- UEFI: tested 2026-12-29 on Windows host QEMU 11.2.0 + OVMF (edk2-x86_64-code.fd). ISO contains /efi/boot/bootx64.efi + x86_64-efi modules (hybrid BIOS+UEFI). UEFI boot reaches active display (screendump PPM: 921,615 bytes). Serial log empty (OVMF without VGA does not emit to serial). UEFI firmware+kernel boot confirmed via screendump; serial console not usable without VGA.
+- UEFI: PASS 2026-12-29. Firmware: WSL OVMF_CODE_4M.fd (3,653,632 B) + fresh OVMF_VARS_4M.fd copy (540,672 B). ISO: krynara-uefi-test.iso (42,952,704 B). Serial log qemu-uefi.log shows kernel boot: "[    7.454807] Run /init as init process" ... "Starting dropbear sshd: OK" "Welcome to Buildroot" "krynara login:". Root cause of earlier FAIL: OVMF VARS size mismatch ASSERT (old Windows vars from different build) + no x86_64 vars template in QEMU Windows share. Fixed by using WSL OVMF pair.
 
 ## Demo (`/console`, `/gateway`, `/core`, package.json)
 Untouched. Demo still runs on localhost:5173.
