@@ -186,6 +186,7 @@ Krynara-OS/
 ├── /data        Local runtime data (DB, Ollama, Redis)
 ├── /_ref_map    OSIRIS reference — map and public-feed patterns (not runtime)
 ├── /_refs       Vendored open-source references (jarvis, openwa, bspui, map)
+├── /krynara-core  Minimal x86_64 kernel + Buildroot userspace (BIOS+UEFI)
 ├── /scripts     Startup and utility scripts
 ├── /telegram-clone  Telegram mirror (reference)
 ├── /openwa_clone    OpenWA mirror (reference)
